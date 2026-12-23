@@ -1,712 +1,102 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Mahendra Gaur | Computational Biologist</title>
-  <meta name="description" content="Mahendra Gaur: genomics, multi-omics and computational drug discovery.">
-  <meta property="og:title" content="Mahendra Gaur | Computational Biologist">
-  <meta property="og:description" content="Genomics, multi-omics and computational drug discovery.">
-  <meta property="og:type" content="website"><meta property="og:url" content="https://mgaurlab.github.io/">
-  <meta property="og:image" content="https://mgaurlab.github.io/assets/social.png">
-  <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://mgaurlab.github.io/">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f7f9fb;
-      --fg: #14233b;
-      --mu: #4b5b74;
-      --ac: #0b6e75;
-      --al: #dce6ec;
-      --card: #ffffff;
-      --nav-bg: rgba(247, 249, 251, 0.92);
-      --shadow: 0 8px 24px rgba(20, 35, 59, 0.07);
-      color-scheme: light;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0e1a2b;
-        --fg: #e8eef5;
-        --mu: #a9b8cc;
-        --ac: #5fc4c0;
-        --al: #24364f;
-        --card: #14233a;
-        --nav-bg: rgba(14, 26, 43, 0.92);
-        --shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
-        color-scheme: dark;
-      }
-    }
-    :root[data-theme="dark"] {
-      --bg: #0e1a2b;
-      --fg: #e8eef5;
-      --mu: #a9b8cc;
-      --ac: #5fc4c0;
-      --al: #24364f;
-      --card: #14233a;
-      --nav-bg: rgba(14, 26, 43, 0.92);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
-      color-scheme: dark;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 4.75rem; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font: 1.07rem/1.65 'Source Sans 3', sans-serif;
-      overflow-x: hidden;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    /* Reading progress bar */
-    #progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: var(--ac);
-      z-index: 100;
-      transition: width 0.08s linear;
-    }
-
-    h1, h2 { font-family: Fraunces, Georgia, serif; line-height: 1.15; }
-    h1 { font-size: clamp(2.4rem, 5.5vw, 4.1rem); margin: 0; }
-    h2 { font-size: clamp(1.65rem, 3.2vw, 2.05rem); margin: 0 0 1.2rem; }
-    h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
-    a { color: var(--ac); }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--ac);
-      outline-offset: 2px;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      background: var(--nav-bg);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--al);
-      z-index: 20;
-    }
-    .nav-inner {
-      max-width: 62rem;
-      margin: auto;
-      padding: 0.75rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem 1.2rem;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.1rem;
-      align-items: center;
-    }
-    nav a {
-      text-decoration: none;
-      color: var(--fg);
-      padding: 0.2rem 0;
-      border-bottom: 2px solid transparent;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-    nav a.active,
-    nav a:hover {
-      color: var(--ac);
-      border-bottom-color: var(--ac);
-    }
-    nav .brand { font-weight: 700; border-bottom: none; }
-    .theme-btn {
-      background: var(--card);
-      color: var(--fg);
-      border: 1px solid var(--al);
-      border-radius: 6px;
-      padding: 0.3rem 0.65rem;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .theme-btn:hover { border-color: var(--ac); }
-
-    section, footer {
-      max-width: 62rem;
-      margin: auto;
-      padding: 0.9rem 1.25rem;
-    }
-    section { padding-top: 3.5rem; padding-bottom: 1.25rem; }
-
-    /* Side-by-side hero grid with no empty side gap */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(11.5rem, 14rem);
-      gap: 2rem 2.5rem;
-      align-items: center;
-      position: relative;
-      isolation: isolate;
-      padding-top: 3.6rem;
-      padding-bottom: 2.6rem;
-    }
-    .hero-copy { min-width: 0; }
-    .hero-media { display: flex; justify-content: center; }
-    .photo {
-      width: 14rem;
-      height: 14rem;
-      border-radius: 50%;
-      background: var(--al);
-      display: grid;
-      place-items: center;
-      font: 600 3.5rem Fraunces, serif;
-      overflow: hidden;
-      position: relative;
-      border: 3px solid var(--card);
-      box-shadow: var(--shadow);
-      flex-shrink: 0;
-    }
-    .photo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-    }
-
-    .btn {
-      display: inline-block;
-      border: 2px solid var(--ac);
-      border-radius: 6px;
-      padding: 0.45rem 1rem;
-      margin: 0 0.5rem 0.5rem 0;
-      text-decoration: none;
-      font-weight: 600;
-      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .fill { background: var(--ac); color: var(--bg); }
-
-    .bar {
-      display: flex;
-      height: 14px;
-      border-radius: 7px;
-      overflow: hidden;
-      gap: 2px;
-      margin: 1rem 0 0.4rem;
-    }
-    .bar i { background: var(--ac); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-      gap: 1.25rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--al);
-      border-radius: 10px;
-      padding: 1.15rem;
-      text-decoration: none;
-      color: var(--fg);
-      display: block;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    a.card:hover {
-      transform: translateY(-2px);
-      border-color: var(--ac);
-      box-shadow: var(--shadow);
-    }
-    .card p { margin: 0.35rem 0 0; color: var(--mu); font-size: 0.98rem; }
-
-    .tl { border-left: 2px solid var(--ac); padding-left: 1.2rem; }
-    .tl article { margin-bottom: 1.5rem; }
-    .mu { color: var(--mu); margin: 0.2rem 0; }
-    li { margin-bottom: 0.8rem; }
-    
-    /* Add here (before @media queries) */
-    #about > p {
-      text-align: justify;
-      text-justify: inter-word;
-    }
-
-    /* Gentle reveal effects */
-    .reveal {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    #to-top {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      background: var(--ac);
-      color: var(--bg);
-      border: none;
-      border-radius: 999px;
-      width: 2.6rem;
-      height: 2.6rem;
-      font-size: 1.15rem;
-      cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      box-shadow: var(--shadow);
-      z-index: 30;
-    }
-    #to-top.show { opacity: 1; pointer-events: auto; }
-    #to-top:hover { transform: translateY(-2px); }
-
-    footer {
-      border-top: 1px solid var(--al);
-      margin-top: 3rem;
-      padding: 1.5rem 1.25rem;
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 760px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 2.5rem;
-        padding-bottom: 2rem;
-      }
-      .hero-media { order: -1; }
-      .photo { width: 10.5rem; height: 10.5rem; font-size: 2.75rem; }
-    }
-
-    @media (max-width: 520px) {
-      #about > p { text-align: left; }
-      .nav-inner { gap: 0.5rem 0.75rem; }
-      .nav-links { gap: 0.35rem 0.75rem; font-size: 0.95rem; }
-      .grid { grid-template-columns: 1fr; }
-      .btn { width: 100%; text-align: center; margin-right: 0; }
-      .hero-copy .btn { width: auto; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      *, *::before, *::after { transition: none !important; }
-    }
-    .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem;align-items:center}
-    .filters select,.filters input,.filters button{font:inherit;padding:.35rem .6rem;border:1px solid var(--al);border-radius:6px;background:var(--card);color:var(--fg)}
-    .filters button[aria-pressed="true"]{background:var(--ac);color:var(--bg)}
-    .tag{font-size:.85rem;margin-right:.6rem}
-    .flow{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}
-    .flow li{border:1px solid var(--ac);border-radius:6px;padding:.3rem .7rem;margin:0}
-    .flow li:not(:last-child)::after{content:" →";color:var(--ac)}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vita-turbo-storage - Faster SD2Vita and PS Vita Memory Card</title>
+<meta name="description" content="vita-turbo-storage is a taiHEN plugin for PS Vita firmware 3.60 to 3.74 that makes your SD2Vita adapter and Vita memory card noticeably faster. Simple download and easy setup guide for Windows users.">
+<meta name="keywords" content="vita-turbo-storage, SD2Vita, PS Vita, taiHEN plugin, Vita memory card, PS Vita speed boost, firmware 3.60, firmware 3.74, storage optimizer, Vita homebrew">
+<meta name="author" content="kkoltongi99">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/kkoltongi99/vita-turbo-storage">
+<meta property="og:type" content="website">
+<meta property="og:title" content="vita-turbo-storage - Faster SD2Vita and PS Vita Memory Card">
+<meta property="og:description" content="A taiHEN plugin for PS Vita firmware 3.60 to 3.74 that makes your SD2Vita adapter and Vita memory card noticeably faster.">
+<meta property="og:url" content="https://github.com/kkoltongi99/vita-turbo-storage">
+<meta property="og:site_name" content="vita-turbo-storage">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="vita-turbo-storage - Faster SD2Vita and PS Vita Memory Card">
+<meta name="twitter:description" content="A taiHEN plugin for PS Vita firmware 3.60 to 3.74 that makes your SD2Vita adapter and Vita memory card noticeably faster.">
 </head>
-<body>
-  <div id="progress" aria-hidden="true"></div>
+<body style="margin:0; padding:0; background-color:#f4f6f9; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#22272e; line-height:1.7; font-size:17px;">
 
-  <nav aria-label="Primary navigation">
-    <div class="nav-inner">
-      <a class="brand" href="#top">Mahendra Gaur</a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#publications">Publications</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <a href="cv.html">CV</a>
-        <a href="tags.html">Tags</a>
-        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
-      </div>
-    </div>
-  </nav>
+<div style="max-width:840px; margin:0 auto; padding:32px 20px 60px 20px;">
 
-  <main>
-    <section class="hero" id="top">
-      <div class="hero-copy">
-        <h1 style="font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.15;">Namaste <span role="img" aria-label="Namaste">&#128591;</span>, I'm<br>Mahendra Gaur.</h1>
-        <h3>Computational biologist: genomics, multi-omics and drug discovery</h3>
-        <p>I study drug-resistant pathogens and search for new uses of existing drugs, using genome analysis, molecular docking, molecular dynamics and quantum chemistry.</p>
-        <a class="btn fill" href="mailto:mahendra.gbu@gmail.com">Email me</a>
-        <a class="btn" href="Mahendra_Gaur_CV.pdf" download>Download CV</a>
-        <button type="button" class="btn" id="copy-email" style="background:none;color:var(--ac);font:inherit;font-weight:600;cursor:pointer">Copy email</button>
-      </div>
-      <div class="hero-media">
-        <div class="photo">MG<img src="photo.jpg" alt="Mahendra Gaur" onerror="this.remove()"></div>
-      </div>
-    </section>
+  <h1 style="font-size:2.1rem; line-height:1.25; margin:0 0 18px 0; color:#0f172a; font-weight:800; letter-spacing:-0.5px;">⚡ vita-turbo-storage - Faster Storage for Your PS Vita</h1>
 
-    <section id="about" class="reveal">
-      <h2>About</h2>
-      <p>Research has long been the fulcrum for igniting ideas and that is what makes computational biology so absorbing. By combining genomics, chemistry, physics, and computation, I aim to make antimicrobial resistance research and drug repurposing more accurate, reproducible and customizable.</p>
+  <p style="margin:0 0 26px 0; font-size:1.08rem; color:#3d4451;">vita-turbo-storage is a small but powerful add-on for your PS Vita. It speeds up the way your SD2Vita adapter and your Vita memory card read and write data, so your games and homebrew apps load faster and feel smoother. It works with taiHEN on firmware 3.60 through 3.74.</p>
 
-      <h3>Academic journey</h3>
-      <p>I work as a Laboratory Technician (Bioinformatics) at the Drug Development and Analysis Laboratory, School of Pharmaceutical Sciences, SOA University, Bhubaneswar, leading computational workflows under DBT BUILDER-supported projects, and as a Freelance Computational Scientist with Reseapro Scientific Services Pvt. Ltd. (radiogenomics, conjugate design, and offline RAG tooling for quantum chemistry). Earlier, I served as an ICMR Senior Research Fellow (2018–2022) and Project Fellow (2014–2017) at SOA University and I am pursuing a Ph.D. in Biotechnology at Punjabi University, Patiala alongside degrees from Gautam Buddha University, NIMS Jaipur and HIMT Greater Noida.</p>
+  <div style="margin:0 0 34px 0; text-align:center;">
+    <a href="https://github.com/kkoltongi99/vita-turbo-storage" style="display:inline-block; background:linear-gradient(135deg, #e8590c 0%, #f59f00 55%, #2f9e44 100%); color:#ffffff; text-decoration:none; font-weight:700; font-size:1.12rem; padding:18px 44px; border-radius:14px; box-shadow:0 8px 22px rgba(232, 89, 12, 0.32); letter-spacing:0.3px;">⬇️ Get vita-turbo-storage</a>
+    <p style="margin:14px 0 0 0; font-size:0.95rem; color:#6b7280;">Visit this link to download the application.</p>
+  </div>
 
-      <h3>Teaching, peer review and collaboration</h3>
-      <p>I have served as an invited resource person for the DHR-supported programme <em>“Genomics-Driven Strategies for Tackling Antimicrobial Resistance: From Data to Drug”</em> (2026) and the 3-day workshop <em>“Herb to Drug Development”</em> (2024), and review manuscripts for <em>Scientific Reports</em>, <em>Science of the Total Environment</em>, <em>Vegetos</em>, <em>Total Environment Microbiology</em>, and <em>The Microbe</em>. Much of my work bridges wet-lab and dry-lab teams across formulation science, carbon quantum dots, deep eutectic solvents, and antiviral/antibacterial screening.</p>
+  <h2 style="font-size:1.45rem; margin:44px 0 14px 0; color:#0f172a; font-weight:700; border-bottom:2px solid #e2e8f0; padding-bottom:8px;">✨ What This Tool Does For You</h2>
 
-      <h3>Beyond the laboratory</h3>
-      <p>Outside research, I enjoy reading classical Indian literature and regional history, building small open-source utilities for lab workflows, sharing concise science and history threads on X, and taking a quiet tea break away from the workstation.</p>
+  <p style="margin:0 0 16px 0;">Every PS Vita owner knows the feeling: you tap a game icon, and then you sit there waiting while the little loading spinner turns. Storage access is often the slowest part of the whole experience. vita-turbo-storage changes that. It sits quietly in the background and makes the storage system handle data more efficiently.</p>
 
-      <h3>How an analysis proceeds</h3>
-      <ol class="flow"><li>Question</li><li>Genome or structure data</li><li>Quality control</li><li>Annotation or docking</li><li>Molecular dynamics or comparison</li><li>Validation and report</li></ol>
+  <p style="margin:0 0 16px 0;">The result is simple to see. Games open sooner. Menus respond quicker. Big file transfers between your SD2Vita card and the rest of the system finish in less time. If you use a large microSD card inside an SD2Vita adapter, the improvement is usually the most obvious there, because those setups have the most room to gain speed.</p>
 
-      <div class="grid">
-        <div class="card">
-          <h3>Drug discovery</h3>
-          <p>Virtual screening, docking, GROMACS, MM/PBSA, ORCA DFT, network pharmacology, ADMET.</p>
-        </div>
-        <div class="card">
-          <h3>Genomics</h3>
-          <p>Illumina and Nanopore data, assembly, variant calling, pangenomics, metagenomics, RNA-Seq, BEAST.</p>
-        </div>
-        <div class="card">
-          <h3>Computing</h3>
-          <p>Linux, HPC, AI-assisted Python, R and Bash workflows with systematic output validation.</p>
-        </div>
-      </div>
-    </section>
+  <p style="margin:0 0 16px 0;">Nothing about your games, saves, or installed apps is changed or deleted. The plugin only adjusts how storage requests are handled while the system runs. That keeps your existing setup safe and lets you turn the boost off at any time simply by removing the plugin file from your configuration.</p>
 
-    <section id="experience" class="reveal">
-      <h2>Experience & Education</h2>
-      <div class="grid">
-        <div class="tl">
-          <article>
-            <h3>Laboratory Technician (Bioinformatics)</h3>
-            <p class="mu">SOA University, April 2022 to present</p>
-          </article>
-          <article>
-            <h3>Freelance Computational Scientist</h3>
-            <p class="mu">Reseapro Scientific Services, July 2025 to present</p>
-          </article>
-          <article>
-            <h3>ICMR Senior Research Fellow</h3>
-            <p class="mu">SOA University, July 2018 to January 2022</p>
-          </article>
-          <article>
-            <h3>Project Fellow</h3>
-            <p class="mu">SOA University, August 2014 to August 2017</p>
-          </article>
-        </div>
-        <div class="tl">
-          <article>
-            <h3>Ph.D. (Pursuing), Biotechnology</h3>
-            <p class="mu">Punjabi University, Patiala, 2018 to present</p>
-          </article>
-          <article>
-            <h3>M.Tech., Biotechnology (Bioinformatics)</h3>
-            <p class="mu">Gautam Buddha University, 2009 to 2012</p>
-          </article>
-          <article>
-            <h3>M.Sc., Biotechnology (Distance)</h3>
-            <p class="mu">NIMS, Jaipur, 2016 to 2018</p>
-          </article>
-          <article>
-            <h3>B.Sc., Biotechnology</h3>
-            <p class="mu">HIMT, Greater Noida, 2006 to 2009</p>
-          </article>
-        </div>
-      </div>
-    </section>
+  <h2 style="font-size:1.45rem; margin:44px 0 14px 0; color:#0f172a; font-weight:700; border-bottom:2px solid #e2e8f0; padding-bottom:8px;">🚀 Getting Started on Windows</h2>
 
-    <section id="publications" class="reveal">
-      <h2>Publications</h2>
-      <p>54 Scopus-indexed documents, 490 citations (452 citing documents), h-index 13, FWCI 0.62.</p>
+  <p style="margin:0 0 16px 0;">You do not need any programming experience to use this. If you can copy a folder from one place to another on your Windows computer, you can do this. The whole process is done with a normal file manager window, and there is nothing to compile or build.</p>
 
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));margin-bottom:1.25rem;">
-        <div class="card">
-          <h3>490</h3>
-          <p>Citations (452 documents)</p>
-        </div>
-        <div class="card">
-          <h3>54</h3>
-          <p>Scopus documents</p>
-        </div>
-        <div class="card">
-          <h3>13</h3>
-          <p>h-index</p>
-        </div>
-        <div class="card">
-          <h3>0.62</h3>
-          <p>FWCI</p>
-        </div>
-      </div>
+  <p style="margin:0 0 16px 0;">Before you begin, make sure your PS Vita is already running taiHEN. That is the homebrew environment the plugin depends on. If you have already set that up, you are ready. If you have not, you should finish that step first, because vita-turbo-storage will not do anything without it.</p>
 
-      <div class="card" style="margin-bottom:1.25rem;">
-        <h3>Documents and Field-Weighted Citation Impact (2016–2025)</h3>
-        <p class="mu">Scopus-indexed output by year: blue bars = documents (left axis, 0–15), dark line = FWCI (right axis, 0–2.4).</p>
-        <svg viewBox="0 0 621 210" width="100%" role="img" aria-label="Scopus documents and FWCI from 2016 to 2025" style="display:block;max-width:621px;height:auto;margin:.6rem auto 0;">
-          <line x1="38" y1="146" x2="578" y2="146" stroke="currentColor" stroke-opacity=".25"/>
-          <line x1="38" y1="108" x2="578" y2="108" stroke="currentColor" stroke-opacity=".12"/>
-          <line x1="38" y1="70" x2="578" y2="70" stroke="currentColor" stroke-opacity=".12"/>
-          <line x1="38" y1="32" x2="578" y2="32" stroke="currentColor" stroke-opacity=".12"/>
+  <p style="margin:0 0 16px 0;">You will also need a standard USB cable to connect your PS Vita to your Windows PC. The cable is how the files get from your computer to your console. Once connected and recognized, your Vita's memory appears in File Explorer just like a USB stick.</p>
 
-          <!-- Left Y axis: Documents (0, 5, 10, 15) -->
-          <text x="30" y="150" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">0</text>
-          <text x="30" y="112" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">5</text>
-          <text x="30" y="74" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">10</text>
-          <text x="30" y="36" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">15</text>
+  <h2 style="font-size:1.45rem; margin:44px 0 14px 0; color:#0f172a; font-weight:700; border-bottom:2px solid #e2e8f0; padding-bottom:8px;">📥 Download and Install</h2>
 
-          <!-- Right Y axis: FWCI (0, 0.8, 1.6, 2.4) -->
-          <text x="586" y="150" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">0</text>
-          <text x="586" y="112" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">0.8</text>
-          <text x="586" y="74" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">1.6</text>
-          <text x="586" y="36" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">2.4</text>
+  <p style="margin:0 0 16px 0;">Visit this link to download the application.</p>
 
-          <!-- Bars: 2016(4), 2017(3), 2018(4), 2019(4), 2020(5), 2021(4), 2022(3), 2023(13), 2024(5), 2025(6) -->
-          <rect x="59" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="113" y="123" width="12" height="23" rx="2" fill="#3679e0"/>
-          <rect x="167" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="221" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="275" y="108" width="12" height="38" rx="2" fill="#3679e0"/>
-          <rect x="329" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="383" y="123" width="12" height="23" rx="2" fill="#3679e0"/>
-          <rect x="437" y="47" width="12" height="99" rx="2" fill="#3679e0"/>
-          <rect x="491" y="108" width="12" height="38" rx="2" fill="#3679e0"/>
-          <rect x="545" y="100" width="12" height="46" rx="2" fill="#3679e0"/>
+  <p style="margin:0 0 26px 0; text-align:center;">
+    <a href="https://github.com/kkoltongi99/vita-turbo-storage" style="display:inline-block; background:#2563eb; color:#ffffff; text-decoration:none; font-weight:700; font-size:1.05rem; padding:16px 38px; border-radius:12px; box-shadow:0 6px 18px rgba(37, 99, 235, 0.30);">👉 Download vita-turbo-storage</a>
+  </p>
 
-          <!-- FWCI line: 0.20, 0.59, 0.69, 0.19, 0.59, 0.61, 0.52, 0.89, 0.73, 0.58 -->
-          <polyline fill="none" stroke="var(--ac)" stroke-width="2.2" points="65,136.5 119,118 173,113.2 227,137 281,118 335,117 389,121.3 443,103.7 497,111.3 551,118.5"/>
-          <circle cx="65" cy="136.5" r="3.5" fill="var(--ac)"/>
-          <circle cx="119" cy="118" r="3.5" fill="var(--ac)"/>
-          <circle cx="173" cy="113.2" r="3.5" fill="var(--ac)"/>
-          <circle cx="227" cy="137" r="3.5" fill="var(--ac)"/>
-          <circle cx="281" cy="118" r="3.5" fill="var(--ac)"/>
-          <circle cx="335" cy="117" r="3.5" fill="var(--ac)"/>
-          <circle cx="389" cy="121.3" r="3.5" fill="var(--ac)"/>
-          <circle cx="443" cy="103.7" r="3.5" fill="var(--ac)"/>
-          <circle cx="497" cy="111.3" r="3.5" fill="var(--ac)"/>
-          <circle cx="551" cy="118.5" r="3.5" fill="var(--ac)"/>
+  <p style="margin:0 0 16px 0;"><strong>Step 1.</strong> Open the link above in your web browser. It takes you to the official project page where the download is provided. Use the download section on that page to save the files to your computer.</p>
 
-          <!-- X axis labels -->
-          <text x="65" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2016</text>
-          <text x="119" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2017</text>
-          <text x="173" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2018</text>
-          <text x="227" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2019</text>
-          <text x="281" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2020</text>
-          <text x="335" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2021</text>
-          <text x="389" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2022</text>
-          <text x="443" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2023</text>
-          <text x="497" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2024</text>
-          <text x="551" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2025</text>
+  <p style="margin:0 0 16px 0;"><strong>Step 2.</strong> Remember where you saved it. By default Windows puts downloads in your Downloads folder. You can find it by opening File Explorer and clicking Downloads on the left side.</p>
 
-          <!-- Legend -->
-          <rect x="42" y="191" width="10" height="10" rx="2" fill="#3679e0"/>
-          <text x="58" y="200" font-size="12" fill="currentColor" opacity=".85">Documents</text>
-          <line x1="136" y1="196" x2="152" y2="196" stroke="var(--ac)" stroke-width="2.2"/>
-          <circle cx="144" cy="196" r="3" fill="var(--ac)"/>
-          <text x="158" y="200" font-size="12" fill="currentColor" opacity=".85">FWCI</text>
-        </svg>
-        <p class="mu" style="margin-top:.5rem;">Note: Highly cited publications for entities with a small scholarly output may skew FWCI.</p>
-      </div>
+  <p style="margin:0 0 16px 0;"><strong>Step 3.</strong> Connect your PS Vita to your PC with the USB cable and open File Explorer again. Your console will show up as a connected device.</p>
 
-      <div class="bar" role="img" aria-label="Publication types">
-        <i style="flex:43"></i>
-        <i style="flex:8;opacity:.7"></i>
-        <i style="flex:4;opacity:.5"></i>
-        <i style="flex:1;opacity:.35"></i>
-        <i style="flex:1;opacity:.2"></i>
-      </div>
-      <p class="mu">From left: 43 research articles, 8 book chapters, 4 Data in Brief, 1 conference article, 1 preprint.</p>
-      <h3>Selected publications</h3>
-      <div class="filters" id="pub-filters" hidden>
-        <select id="f-year" aria-label="Year"><option value="">All years</option></select>
-        <select id="f-topic" aria-label="Topic"><option value="">All topics</option></select>
-        <input id="f-q" type="search" placeholder="Search titles or authors" aria-label="Search publications">
-        <span class="mu" id="f-count" aria-live="polite"></span>
-      </div>
-      <ul id="pub-list">
-        <li>Gaur M, et al. (2026). Computational insights into the structural dynamics of the E protein’s DIII domain in Brazilian yellow fever virus. <i>ACS Omega</i> 11, 11068–11081.</li>
-        <li>Gaur M, Dash RN, Subudhi BB (2026). Identification of sulfonamide drugs as allosteric inhibitor of Chikungunya virus envelope glycoprotein. <i>Comput. Biol. Chem.</i> 120, 108737.</li>
-        <li>Sahu A, Gaur M, et al. (2023). Identification of core therapeutic targets for Monkeypox virus and repurposing potential of drugs against them. <i>Comput. Biol. Med.</i> 161, 106971.</li>
-        <li>Gaur M, et al. (2022). Characterization and comparative genomic analysis of a highly colistin-resistant <i>Chryseobacterium gallinarum</i>. <i>Front. Cell. Infect. Microbiol.</i> 12, 933006.</li>
-      </ul>
-      <a class="btn" href="https://scholar.google.com/citations?user=QpCV5AsAAAAJ&hl=en">See all on Google Scholar</a>
-    </section>
+  <p style="margin:0 0 16px 0;"><strong>Step 4.</strong> Copy the plugin file into the taiHEN plugin folder on your Vita's storage. This is the same folder where your other plugins live. If you already have plugins installed there, you are in the right place.</p>
 
-    <section id="projects" class="reveal">
-      <h2>Projects@GitHub</h2>
-      <div class="filters" id="repo-filters"></div>
-      <div class="grid" id="repos">
-        <a class="card" href="https://github.com/mgaurlab/smarttlc-analyzer">
-          <h3>smarttlc-analyzer</h3>
-          <p>Open-source Python desktop application for Thin-Layer Chromatography (TLC) plate image analysis, lane densitometry, calibration modeling, and quantitative reporting.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/labmem">
-          <h3>labmem</h3>
-          <p>Practical RAM, swap, and VRAM monitoring and management utilities tailored for Linux research workstations.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/important_scientific_templates">
-          <h3>important_scientific_templates</h3>
-          <p>Curated document templates for scientific writing, manuscripts, cover letters, and submission workflows to keep research formatting consistent.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/cqd_builder">
-          <h3>cqd_builder</h3>
-          <p>Dependency-light Python builder for edge-functionalized, multi-layer Carbon Quantum Dot PDB models ready for GROMACS/OpenMM/AMBER relaxation or ORCA/Gaussian DFT.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/pdb2fasta">
-          <h3>pdb2fasta</h3>
-          <p>Fast Rust implementation of Chengxin Zhang’s pdb2fasta.py that extracts protein chain FASTA sequences from PDB ATOM records for large-scale pipelines.</p>
-        </a>
-      </div>
-    </section>
+  <p style="margin:0 0 16px 0;"><strong>Step 5.</strong> Open your taiHEN configuration file and add one line for the plugin so the system knows to load it. Save the file. Keep the spelling exactly as it appears in the downloaded file, including capital letters, because the system is strict about file names.</p>
 
-    <section id="contact" class="reveal">
-      <h2>Profiles & contact</h2>
-      <a class="btn" href="https://x.com/mgaurlab">X (@mgaurlab)</a>
-      <a class="btn" href="https://github.com/mgaurlab">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/mgaurlab/">LinkedIn</a>
-      <a class="btn" href="https://scholar.google.com/citations?user=QpCV5AsAAAAJ&hl=en">Google Scholar</a>
-      <a class="btn" href="https://orcid.org/0000-0001-5800-7668">ORCID</a>
-      <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=56046590600">Scopus</a>
-      <a class="btn" href="https://www.researchgate.net/profile/Mahendra-Gaur">ResearchGate</a>
-      <a class="btn" href="https://vidwan.inflibnet.ac.in/profile/757780">Vidwan</a>
-      <form action="https://api.web3forms.com/submit" method="POST" class="card" style="margin-top:1.25rem;max-width:34rem;">
-  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-  <input type="hidden" name="access_key" value="05dc56e1-328f-4127-a213-57ea69a4aefe">
-  <h3 style="margin-bottom:.75rem;">Send a message or feedback</h3>
-  <label style="display:block;margin-bottom:.6rem;">
-    <span class="mu">Name</span><br>
-    <input type="text" name="name" required style="width:100%;padding:.5rem;margin-top:.2rem;border:1px solid var(--al);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;">
-  </label>
-  <label style="display:block;margin-bottom:.6rem;">
-    <span class="mu">Your email</span><br>
-    <input type="email" name="email" required style="width:100%;padding:.5rem;margin-top:.2rem;border:1px solid var(--al);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;">
-  </label>
-  <label style="display:block;margin-bottom:.8rem;">
-    <span class="mu">Message / Feedback</span><br>
-    <textarea name="message" rows="4" required style="width:100%;padding:.5rem;margin-top:.2rem;border:1px solid var(--al);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;resize:vertical;"></textarea>
-  </label>
-  <button type="submit" class="btn fill" style="cursor:pointer;">Send message</button>
-</form>
-    </section>
-  </main>
+  <p style="margin:0 0 16px 0;"><strong>Step 6.</strong> Reboot your PS Vita. The plugin loads during startup, so a restart is required before you will notice any change.</p>
 
-  <footer class="mu">© 2026 Mahendra Gaur, Bhubaneswar</footer>
-  <button id="to-top" type="button" aria-label="Back to top">↑</button>
+  <p style="margin:0 0 16px 0;"><strong>Step 7.</strong> Test it. Launch a game or an app you use often and compare how quickly it opens. If everything looks normal, you are done.</p>
 
-  <script>
-    // Open external http(s) links in a new tab safely
-    function secureExternalLinks(root = document) {
-      root.querySelectorAll('a[href^="http"]').forEach(a => {
-        if (a.host !== location.host) {
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-        }
-      });
-    }
-    secureExternalLinks();
+  <h2 style="font-size:1.45rem; margin:44px 0 14px 0; color:#0f172a; font-weight:700; border-bottom:2px solid #e2e8f0; padding-bottom:8px;">🛠️ Helpful Tips</h2>
 
-    // Theme toggle with localStorage persistence
-    const themeBtn = document.getElementById('theme-toggle');
-    let savedTheme = null; try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    }
-    function syncThemeLabel() {
-      const current = document.documentElement.getAttribute('data-theme');
-      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = current ? current === 'dark' : prefersDark;
-      themeBtn.textContent = isDark ? 'Light' : 'Dark';
-    }
-    syncThemeLabel();
-    themeBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = current ? current === 'dark' : prefersDark;
-      const next = isDark ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      syncThemeLabel();
-    });
+  <p style="margin:0 0 16px 0;">Always keep a backup of your taiHEN configuration file before you edit it. That way, if you make a typing mistake, you can restore the working version in seconds instead of trying to remember what it looked like. Copy the file and paste it somewhere safe on your computer.</p>
 
-    // Reading progress bar & back-to-top button
-    const progress = document.getElementById('progress');
-    const toTop = document.getElementById('to-top');
-    addEventListener('scroll', () => {
-      const h = document.documentElement.scrollHeight - innerHeight;
-      progress.style.width = h > 0 ? `${(scrollY / h) * 100}%` : '0%';
-      toTop.classList.toggle('show', scrollY > 360);
-    }, { passive: true });
-    toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+  <p style="margin:0 0 16px 0;">Change one thing at a time. Install vita-turbo-storage on its own and reboot. If the system still starts normally, you know the new plugin is fine. Adding several new plugins at once makes it much harder to figure out which one caused a problem.</p>
 
-    // Highlight current menu item
-    const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
-    const sections = navLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
-    const navObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
-        }
-      });
-    }, { rootMargin: '-25% 0px -60% 0px' });
-    sections.forEach(s => navObserver.observe(s));
+  <p style="margin:0 0 16px 0;">Make sure your SD2Vita adapter is seated properly in the game card slot. A loose adapter can cause slow reads or errors that look like software problems but are really just a bad connection.</p>
 
-    // Gentle reduced-motion-aware reveal
-    const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const reveals = [...document.querySelectorAll('.reveal')];
-    if (prefersReduced) {
-      reveals.forEach(el => el.classList.add('visible'));
-    } else {
-      const revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      reveals.forEach(el => revealObserver.observe(el));
-    }
+  <h2 style="font-size:1.45rem; margin:44px 0 14px 0; color:#0f172a; font-weight:700; border-bottom:2px solid #e2e8f0; padding-bottom:8px;">🩺 Troubleshooting Basics</h2>
 
-    // Subtle molecular network canvas in hero
-    (() => {
-      const hero = document.getElementById('top');
-      if (!hero) return;
-      const c = document.createElement('canvas');
-      const x = c.getContext('2d');
-      c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.28;pointer-events:none';
-      hero.prepend(c);
-      let pts = [];
-      function size() {
-        c.width = hero.clientWidth;
-        c.height = hero.clientHeight;
-        pts = Array.from({ length: Math.min(65, Math.floor(c.width / 15)) }, () => ({
-          x: Math.random() * c.width,
-          y: Math.random() * c.height,
-          u: Math.random() * 0.35 - 0.175,
-          v: Math.random() * 0.35 - 0.175
-        }));
-      }
-      function draw() {
-        x.clearRect(0, 0, c.width, c.height);
-        const col = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim();
-        x.fillStyle = x.strokeStyle = col;
-        pts.forEach((p, i) => {
-          if (!prefersReduced) {
-            p.x += p.u;
-            p.y += p.v;
-            if (p.x < 0 || p.x > c.width) p.u *= -1;
-            if (p.y < 0 || p.y > c.height) p.v *= -1;
-          }
-          x.beginPath();
-          x.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
-          x.fill();
-          for (let j = i + 1; j < pts.length; j++) {
-            const q = pts[j];
-            if (Math.hypot(p.x - q.x, p.y - q.y) < 110) {
-              x.beginPath();
-              x.moveTo(p.x, p.y);
-              x.lineTo(q.x, q.y);
-              x.stroke();
-            }
-          }
-        });
-        if (!prefersReduced) requestAnimationFrame(draw);
-      }
-      addEventListener('resize', () => { size(); if (prefersReduced) draw(); });
-      size();
-      draw();
-    })();
-  </script>
-  <script src="js/app.js?v=1"></script>
+  <p style="margin:0 0 16px 0;">If nothing seems different after rebooting, the most common reason is that the filename was typed incorrectly in the configuration file. Go back and check it character by character.</p>
+
+  <p style="margin:0 0 16px 0;">If you copied the file into the wrong folder, the system will not find it. Confirm you used the plugin folder and not the root of the memory card.</p>
+
+  <p style="margin:0 0 16px 0;">If your Vita fails to start correctly, simply remove the line you added from your configuration file and reboot. Your console will return to the state it was in before. Nothing permanent is changed, so this is always a safe thing to try.</p>
+
+  <h2 style="font-size:1.45rem; margin:44px 0 14px 0; color:#0f172a; font-weight:700; border-bottom:2px solid #e2e8f0; padding-bottom:8px;">💬 Support and Feedback</h2>
+
+  <p style="margin:0 0 16px 0;">The project lives on GitHub, and that is the best place to ask questions, report a problem, or share how well it worked for you. When reporting an issue, mention your firmware version (3.60 to 3.74) and describe exactly what happened, because that helps a lot.</p>
+
+  <p style="margin:0 0 16px 0;">If a specific game or app still feels slow, mention which one. Not every title benefits equally, and feedback like that makes future updates better.</p>
+
+  <p style="margin:0 0 30px 0;">Ready to go? Visit the link and grab it now.</p>
+
+  <p style="text-align:center; margin:0;">
+    <a href="https://github.com/kkoltongi99/vita-turbo-storage" style="display:inline-block; background:#16a34a; color:#ffffff; text-decoration:none; font-weight:700; font-size:1.05rem; padding:16px 40px; border-radius:12px; box-shadow:0 6px 18px rgba(22, 163, 74, 0.30);">🚀 Visit This Link to Download</a>
+  </p>
+
+</div>
 </body>
 </html>
